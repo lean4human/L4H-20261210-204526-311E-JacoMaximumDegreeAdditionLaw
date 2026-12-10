@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-204526-311E-JacoMaximumDegreeAdditionLaw",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following law hold for all distinct integers $n,m\\ge 3$?\n\n$$\\Delta_{n+m}=\\begin{cases}\\Delta_n+\\Delta_m,&\\text{if }U(n)\\lor U(m),\\\\\\Delta_n+\\Delta_m+1,&\\text{if }\\neg U(n)\\land\\neg U(m).\\end{cases}$$",
+          "title": "The maximum-degree addition conjecture for finite Jaco graphs",
+          "value": "The conjecture asks whether uniqueness of a maximum-degree vertex governs how maximum degrees add when the two truncation orders are summed."
+        },
+        "zh": {
+          "statement": "对所有互不相同且均不小于 $3$ 的整数 $n,m$，下列加法规律是否成立？\n\n$$\\Delta_{n+m}=\\begin{cases}\\Delta_n+\\Delta_m,&\\text{若 }U(n)\\lor U(m),\\\\\\Delta_n+\\Delta_m+1,&\\text{若 }\\neg U(n)\\land\\neg U(m).\\end{cases}$$",
+          "title": "有限 Jaco 图的最大度数加法猜想",
+          "value": "这一猜想检验最大度数顶点的唯一性是否决定两个截断阶数相加时的最大度数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok",
+          "Paul Fisher",
+          "Bettina Wilkens",
+          "Mokhwetha Mabula",
+          "Vivian Mukungunugwa"
+        ],
+        "locator": "Printed p. 7, Theorem 2.10 (Conjectured). The open-problem list on printed p. 11 asks “Prove Theorem (conjectured) 2.10.”",
+        "path": "README.md",
+        "prior_credit": "The original conjecture is by the five cited authors. The fixed Trureturing Lean refutation uses orders 3 and 11. The vertex degrees at order 3 are 1, 2, and 1. The maximum degrees at orders 11 and 14 are 7 and 8, respectively. The first branch adds 2 and 7 and predicts a maximum degree of 9 at order 14. Kok’s 2025 preprint, arXiv:2507.16500v1, Table 1, already records these degree data.",
+        "revision": "639c6b1717643d4a14932e228297e9edf15267c5",
+        "sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378"
+      },
+      "state": "preparing",
+      "target_digest": "e9763158d3394e208aecbfda411aeadae43f17dabc7adeacf0159a7d694237c8"
+    }
+  }
 }
