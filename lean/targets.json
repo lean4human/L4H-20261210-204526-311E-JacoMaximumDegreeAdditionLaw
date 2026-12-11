@@ -24,6 +24,30 @@
           "value": "这一猜想检验最大度数顶点的唯一性是否决定两个截断阶数相加时的最大度数。"
         }
       },
+      "review": {
+        "boundary_cases": "Three is included as either order, equal pairs are excluded, and both graphs having unique maximum-degree vertices belongs to the first case.",
+        "correspondence": {
+          "conclusion": "If either graph has a unique maximum-degree vertex, the maximum degree at the sum of the orders equals the sum of the two maxima. Otherwise it equals that sum plus one.",
+          "correspondence": "The two implications in the Lean conjunction use the inclusive disjunction and its complementary condition. The same graph construction supplies all three maxima.",
+          "definitions": "The arc rule counts earlier predecessors on positive labels. Restricting the labels and retaining each arc as one edge preserves ordinary total degree.",
+          "hypotheses": "The two graph orders are distinct natural numbers, each at least three. The assertion applies to every pair satisfying these shared hypotheses.",
+          "reviewer": "site-review-wYKCATEFDCmjnEwRpbEspykO9fbCQ-XLk3jgBYDtMHw",
+          "scope": "The target is the full two-case conjecture posed by Kok, Fisher, Wilkens, Mabula and Mukungunugwa. The version-one preprint poses three other independent questions on page eleven.",
+          "source_statement": "The third item on printed page eleven asks readers to prove the conjecture stated as Theorem 2.10 on printed page seven of the April 2014 preprint."
+        },
+        "dependencies": "The target imports Mathlib and defines all graph data locally. The prior refutation and published degree table document the resolution and supply no target hypotheses.",
+        "domains": "Orders are natural numbers at least three. A graph of a given order has exactly the positive labels up to and including its order.",
+        "evidence": {
+          "audit_sha256": "fcb8258537281ce925890fc261d7f5a4bab7903181667a8aaf51ddcc1713341f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "30109f3f9e308ec9f3363a8f5b0f02f8647fc5512ca623625ded160923842031"
+        },
+        "nonvacuity": "The graphs of orders three and eleven both have unique maximum-degree vertices. The graphs of orders four and six both have ties at the maximum.",
+        "preparer": "site-publication-639c6b1717643d4a14932e228297e9edf15267c5",
+        "reviewer": "site-review-wYKCATEFDCmjnEwRpbEspykO9fbCQ-XLk3jgBYDtMHw",
+        "source_sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378",
+        "target_digest": "e9763158d3394e208aecbfda411aeadae43f17dabc7adeacf0159a7d694237c8"
+      },
       "source": {
         "authors": [
           "Johan Kok",
@@ -38,7 +62,7 @@
         "revision": "639c6b1717643d4a14932e228297e9edf15267c5",
         "sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9763158d3394e208aecbfda411aeadae43f17dabc7adeacf0159a7d694237c8"
     }
   }

@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following law hold for all distinct integers $n,m\\ge 3$?",
+      "id": "orders",
+      "lean_fragment": "∀ n m : ℕ, 3 ≤ n → 3 ≤ m → n ≠ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the infinite order-one Jaco digraph the vertex labels are $1,2,\\ldots$. For $i<j$, the arc $v_i\\to v_j$ exists exactly when $j\\le 2i-d^-(v_i)$, where $d^-(v_i)$ is the number of arcs into $v_i$.",
+      "id": "recurrence",
+      "lean_fragment": "  let extendEndpoints : Array ℕ → ℕ → Array ℕ := fun table n =>\n    let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n    table.push (2 * n - indegree)\n  let endpointTable : ℕ → Array ℕ :=\n    Nat.rec (motive := fun _ => Array ℕ) ([0] : List ℕ).toArray\n      (fun n table => extendEndpoints table (n + 1))\n  let jacoRight : ℕ → ℕ := fun n => (endpointTable n).back!\n  let adjacent : ℕ → ℕ → Prop := fun i j =>\n    (i < j ∧ j ≤ jacoRight i) ∨ (j < i ∧ i ≤ jacoRight j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite digraph $J_n(1)$ keeps only labels $1,\\ldots,n$ and arcs between them.",
+      "id": "truncation",
+      "lean_fragment": "  let Vertex : ℕ → Type := fun n => ↑(Finset.Icc (1 : ℕ) n)\n  let jaco : (n : ℕ) → SimpleGraph (Vertex n) := fun n =>\n    { Adj := fun a b => adjacent a.1 b.1\n      symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n      loopless := ⟨fun _ h =>\n        h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\Delta_n$ for its maximum total degree (indegree plus outdegree).",
+      "id": "total-degree",
+      "lean_fragment": "  let maxDegree : ℕ → ℕ := fun n =>\n    letI : DecidableRel (jaco n).Adj := decAdj n\n    (jaco n).maxDegree",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Jaconian vertex is a vertex of $J_n(1)$ with total degree $\\Delta_n$. Write $U(n)$ if exactly one vertex of $J_n(1)$ is Jaconian.",
+      "id": "unique-jaconian",
+      "lean_fragment": "  let uniqueJaconian : ℕ → Prop := fun n =>\n    letI : DecidableRel (jaco n).Adj := decAdj n\n    ∃! v : Vertex n, (jaco n).degree v = maxDegree n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta_{n+m}=\\begin{cases}\\Delta_n+\\Delta_m,&\\text{if }U(n)\\lor U(m),",
+      "id": "unique-branch",
+      "lean_fragment": "((uniqueJaconian n ∨ uniqueJaconian m) →\n      maxDegree (n + m) = maxDegree n + maxDegree m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Delta_n+\\Delta_m+1,&\\text{if }\\neg U(n)\\land\\neg U(m).\\end{cases}",
+      "id": "otherwise-branch",
+      "lean_fragment": "((¬ uniqueJaconian n ∧ ¬ uniqueJaconian m) →\n      maxDegree (n + m) = maxDegree n + maxDegree m + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-639c6b1717643d4a14932e228297e9edf15267c5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the finite graphs from the forward-arc recurrence and states both cases of the conjecture for every admissible pair of orders.",
+      "credit": "Johan Kok, Paul Fisher, Bettina Wilkens, Mokhwetha Mabula and Vivian Mukungunugwa posed the conjecture in 2014. Trureturing formalized the refutation using orders three and eleven. Kok’s 2025 Table One records the relevant maximum degrees and maximizing sets.",
+      "motivation": "The authors ask whether the maximum degree at the sum of two truncation orders is determined by the two separate maxima and by whether either graph has a unique maximum-degree vertex.",
+      "statement": "Does the following law hold for all distinct integers $n,m\\ge 3$?\n\n$$\\Delta_{n+m}=\\begin{cases}\\Delta_n+\\Delta_m,&\\text{if }U(n)\\lor U(m),\\\\\\Delta_n+\\Delta_m+1,&\\text{if }\\neg U(n)\\land\\neg U(m).\\end{cases}$$",
+      "title": "The maximum-degree addition conjecture for finite Jaco graphs"
+    },
+    "zh": {
+      "contribution": "Lean 目标由前向弧的递推规则定义有限图，并对每对满足范围和互异条件的阶数陈述猜想的两种情形。",
+      "credit": "Johan Kok、Paul Fisher、Bettina Wilkens、Mokhwetha Mabula 和 Vivian Mukungunugwa 于二〇一四年提出该猜想。Trureturing 以阶数三和十一给出形式化否证。Kok 于二〇二五年发表的表一记录了有关最大度数和达到最大度数的顶点集。",
+      "motivation": "原作者询问，两个截断阶数相加所得图的最大总度数，是否由原来两个图的最大总度数及其中是否有图恰有一个最大度数顶点决定。",
+      "statement": "对所有互不相同且均不小于 $3$ 的整数 $n,m$，下列加法规律是否成立？\n\n$$\\Delta_{n+m}=\\begin{cases}\\Delta_n+\\Delta_m,&\\text{若 }U(n)\\lor U(m),\\\\\\Delta_n+\\Delta_m+1,&\\text{若 }\\neg U(n)\\land\\neg U(m).\\end{cases}$$",
+      "title": "有限 Jaco 图的最大度数加法猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-204526-311E-JacoMaximumDegreeAdditionLaw",
+  "review_scope": {
+    "boundary_cases": "Three is included as either order, equal pairs are excluded, and both graphs having unique maximum-degree vertices belongs to the first case.",
+    "correspondence": {
+      "conclusion": "If either graph has a unique maximum-degree vertex, the maximum degree at the sum of the orders equals the sum of the two maxima. Otherwise it equals that sum plus one.",
+      "correspondence": "The two implications in the Lean conjunction use the inclusive disjunction and its complementary condition. The same graph construction supplies all three maxima.",
+      "definitions": "The arc rule counts earlier predecessors on positive labels. Restricting the labels and retaining each arc as one edge preserves ordinary total degree.",
+      "hypotheses": "The two graph orders are distinct natural numbers, each at least three. The assertion applies to every pair satisfying these shared hypotheses.",
+      "reviewer": "site-review-wYKCATEFDCmjnEwRpbEspykO9fbCQ-XLk3jgBYDtMHw",
+      "scope": "The target is the full two-case conjecture posed by Kok, Fisher, Wilkens, Mabula and Mukungunugwa. The version-one preprint poses three other independent questions on page eleven.",
+      "source_statement": "The third item on printed page eleven asks readers to prove the conjecture stated as Theorem 2.10 on printed page seven of the April 2014 preprint."
+    },
+    "dependencies": "The target imports Mathlib and defines all graph data locally. The prior refutation and published degree table document the resolution and supply no target hypotheses.",
+    "domains": "Orders are natural numbers at least three. A graph of a given order has exactly the positive labels up to and including its order.",
+    "nonvacuity": "The graphs of orders three and eleven both have unique maximum-degree vertices. The graphs of orders four and six both have ties at the maximum.",
+    "preparer": "site-publication-639c6b1717643d4a14932e228297e9edf15267c5",
+    "reviewer": "site-review-wYKCATEFDCmjnEwRpbEspykO9fbCQ-XLk3jgBYDtMHw",
+    "source_sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378",
+    "target_digest": "e9763158d3394e208aecbfda411aeadae43f17dabc7adeacf0159a7d694237c8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johan Kok",
+      "Paul Fisher",
+      "Bettina Wilkens",
+      "Mokhwetha Mabula",
+      "Vivian Mukungunugwa"
+    ],
+    "locator": "Printed p. 7, Theorem 2.10 (Conjectured). The open-problem list on printed p. 11 asks “Prove Theorem (conjectured) 2.10.”",
+    "path": "README.md",
+    "prior_credit": "The original conjecture is by the five cited authors. The fixed Trureturing Lean refutation uses orders 3 and 11. The vertex degrees at order 3 are 1, 2, and 1. The maximum degrees at orders 11 and 14 are 7 and 8, respectively. The first branch adds 2 and 7 and predicts a maximum degree of 9 at order 14. Kok’s 2025 preprint, arXiv:2507.16500v1, Table 1, already records these degree data.",
+    "revision": "639c6b1717643d4a14932e228297e9edf15267c5",
+    "sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378"
+  },
+  "source_digest": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378",
+  "sources": {
+    "README.md": {
+      "sha256": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n(\n  let extendEndpoints : Array ℕ → ℕ → Array ℕ := fun table n =>\n    let indegree := ((Finset.range n).filter fun i => 1 ≤ i ∧ n ≤ table[i]!).card\n    table.push (2 * n - indegree)\n  let endpointTable : ℕ → Array ℕ :=\n    Nat.rec (motive := fun _ => Array ℕ) ([0] : List ℕ).toArray\n      (fun n table => extendEndpoints table (n + 1))\n  let jacoRight : ℕ → ℕ := fun n => (endpointTable n).back!\n  let adjacent : ℕ → ℕ → Prop := fun i j =>\n    (i < j ∧ j ≤ jacoRight i) ∨ (j < i ∧ i ≤ jacoRight j)\n  let Vertex : ℕ → Type := fun n => ↑(Finset.Icc (1 : ℕ) n)\n  let jaco : (n : ℕ) → SimpleGraph (Vertex n) := fun n =>\n    { Adj := fun a b => adjacent a.1 b.1\n      symm := ⟨fun _ _ h => h.elim Or.inr Or.inl⟩\n      loopless := ⟨fun _ h =>\n        h.elim (fun h => Nat.lt_irrefl _ h.1) (fun h => Nat.lt_irrefl _ h.1)⟩ }\n  let decAdj : (n : ℕ) → DecidableRel (jaco n).Adj := fun n a b =>\n    (inferInstance : Decidable\n      ((a.1 < b.1 ∧ b.1 ≤ jacoRight a.1) ∨\n        (b.1 < a.1 ∧ a.1 ≤ jacoRight b.1)))\n  let maxDegree : ℕ → ℕ := fun n =>\n    letI : DecidableRel (jaco n).Adj := decAdj n\n    (jaco n).maxDegree\n  let uniqueJaconian : ℕ → Prop := fun n =>\n    letI : DecidableRel (jaco n).Adj := decAdj n\n    ∃! v : Vertex n, (jaco n).degree v = maxDegree n\n  ∀ n m : ℕ, 3 ≤ n → 3 ≤ m → n ≠ m →\n    ((uniqueJaconian n ∨ uniqueJaconian m) →\n      maxDegree (n + m) = maxDegree n + maxDegree m) ∧\n    ((¬ uniqueJaconian n ∧ ¬ uniqueJaconian m) →\n      maxDegree (n + m) = maxDegree n + maxDegree m + 1)\n)\n)\n",
+    "state": "preparing",
+    "target_digest": "e9763158d3394e208aecbfda411aeadae43f17dabc7adeacf0159a7d694237c8"
+  },
+  "target_id": "proposition"
+}
