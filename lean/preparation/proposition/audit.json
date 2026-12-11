@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes three, excludes orders below three, and excludes all pairs with equal orders.",
+      "clause": "orders",
+      "conclusion": "Every admissible pair is subject to the entire conjunction of the two conditional degree equalities.",
+      "definitions": "Each bound concerns the number of vertices of a separate finite order-one Jaco graph.",
+      "dependencies": "The guard uses natural number comparisons and equality and makes no assumption about an external degree formula.",
+      "hypotheses": "The two lower bounds and the inequality between the orders are the three premises shared by both cases.",
+      "nonvacuity": "The distinct orders three and four satisfy these premises and therefore exercise the universal domain.",
+      "quantifiers": "Both n and m are universally quantified over natural orders as explicitly displayed in the target.",
+      "scope_and_credit": "The three restrictions occur together in the theorem statement on page seven of the five authors’ preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero is a dummy entry excluded by the filter. The first positive label has no earlier incoming arc.",
+      "clause": "recurrence",
+      "conclusion": "The array recurrence supplies the upper endpoint for every vertex, and adjacency recognizes the forward arc in either ordering of the pair.",
+      "definitions": "The count is the incoming degree of the current label, and the array stores twice that label less the count.",
+      "dependencies": "When computing a row, all filtered indices refer to already constructed array entries. Their count is less than the current label.",
+      "hypotheses": "The strict label comparison and the inclusive endpoint bound together are the exact source arc criterion.",
+      "nonvacuity": "The first endpoint is two and retains the arc from the first vertex to the second when the latter belongs to the graph.",
+      "quantifiers": "At each positive label, the construction counts all earlier positive labels whose endpoints reach that label.",
+      "scope_and_credit": "Definition 1.1 on page two gives this arc criterion. The local array implements that source definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The largest label is present and all larger ones are excluded. A label cannot be adjacent to itself under the strict comparison.",
+      "clause": "truncation",
+      "conclusion": "The Lean graph has precisely those edges, as its adjacency is the two orientations of the same forward-arc test.",
+      "definitions": "The finite graph restricts the infinite arc criterion to the positive prefix, treating each retained arc as an undirected edge.",
+      "dependencies": "The finite interval subtype enforces the truncation. Symmetry and irreflexivity follow from the two strict order tests.",
+      "hypotheses": "An edge survives exactly when both labels are in the carrier and the increasing ordered pair satisfies the arc criterion.",
+      "nonvacuity": "At order three the positive prefix contains three vertices and includes the arcs from one to two and from two to three.",
+      "quantifiers": "For each graph order the carrier contains every natural label from one through that order, endpoints included.",
+      "scope_and_credit": "Definition 1.2 and the start of Section Two on page three specify the family and the deletion of higher labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last vertex has zero retained outdegree, and its incoming arcs still count toward its total degree.",
+      "clause": "total-degree",
+      "conclusion": "SimpleGraph.maxDegree returns the maximum of the simple degrees, which equal the original total degrees vertex by vertex.",
+      "definitions": "The ordinary total degree counts incoming arcs and outgoing arcs retained in the finite graph. Each is one incident simple edge.",
+      "dependencies": "The decidable adjacency comes directly from the comparisons in the recursive rule and supplies the finite graph degree operations.",
+      "hypotheses": "Arc orientation follows increasing labels, so the same unordered pair contributes at most one directed arc.",
+      "nonvacuity": "The order-three path has vertex degrees one, two and one, so the maximum is attained and equals two.",
+      "quantifiers": "At each finite order the maximum is taken over all vertices in the carrier of that order.",
+      "scope_and_credit": "Definition 1.7 on page two distinguishes the finite outdegree. The Fisher table describes its fifth column as maximum degree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie at the maximum makes the predicate false, even though the tied set has a least-labelled member.",
+      "clause": "unique-jaconian",
+      "conclusion": "The Lean unique-existence predicate holds exactly when the finite Jaconian vertex set is a singleton.",
+      "definitions": "A Jaconian vertex is any vertex attaining the maximum of the ordinary total degree in its graph.",
+      "dependencies": "The predicate compares Mathlib degree and maximum degree on the same graph and with the same decidable adjacency.",
+      "hypotheses": "The predicate requires a maximizing vertex and requires every maximizing vertex of that graph to be equal to it.",
+      "nonvacuity": "The published table identifies a singleton at order three and two maximum-degree vertices at order four.",
+      "quantifiers": "For a fixed order unique existence ranges over the vertices of that finite truncation.",
+      "scope_and_credit": "Definitions 1.3 and 1.4 on page two give the maximizing set and its least member. Theorem 2.10 requires singleton status.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "This case includes an admissible pair with order three and also includes the situation in which both graphs have singleton sets.",
+      "clause": "unique-branch",
+      "conclusion": "The maximum at the sum of the orders is asserted to equal the sum of the separate maxima without a correction term.",
+      "definitions": "Each of the three maxima refers to a finite truncation of the same infinite graph, and each uniqueness predicate concerns its own order.",
+      "dependencies": "The equality uses the finite graph degree and uniqueness definitions and applies natural addition to the two orders and two maxima.",
+      "hypotheses": "Either graph having exactly one maximum-degree vertex suffices. The inclusive disjunction covers pairs with two singleton sets.",
+      "nonvacuity": "Orders three and eleven give singleton maximizing sets and activate the first branch. The fixed refutation uses that pair.",
+      "quantifiers": "For every pair in the shared domain this conditional applies whenever the disjunction of the two uniqueness predicates holds.",
+      "scope_and_credit": "This is the first printed case of the five authors’ conjecture. The prior formal refutation contradicts this case at an admissible pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie at the maximum in each graph activates the second case. A singleton in either graph activates the first case.",
+      "clause": "otherwise-branch",
+      "conclusion": "The maximum at the sum of the orders is asserted to equal the sum of the separate maxima increased by one.",
+      "definitions": "Neither graph has exactly one maximum-degree vertex when both of the corresponding uniqueness predicates are false.",
+      "dependencies": "The same local graph definitions supply the maxima and the two uniqueness tests. The target includes the extra unit as a natural number.",
+      "hypotheses": "The two negated predicates give precisely the complement of the inclusive disjunction in the first case.",
+      "nonvacuity": "Orders four and six form an admissible pair with maximizing sets of sizes two and three, so the second premise is attainable.",
+      "quantifiers": "The second implication is required for every pair satisfying the shared lower bounds and distinctness premise.",
+      "scope_and_credit": "The second printed line says otherwise. It is part of the same conjecture and remains part of the full target refuted upstream.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "30109f3f9e308ec9f3363a8f5b0f02f8647fc5512ca623625ded160923842031",
+  "repository": "lean4human/L4H-20261210-204526-311E-JacoMaximumDegreeAdditionLaw",
+  "reviewer_operation": "site-review-wYKCATEFDCmjnEwRpbEspykO9fbCQ-XLk3jgBYDtMHw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The verified version-one PDF gives the directed arc rule and degree conventions on page two and the restriction to the positive prefix on page three. The third open prompt on page eleven points to the complete statement of Theorem 2.10 on page seven. The audit covers both lower bounds, distinctness, the graph and degree definitions, uniqueness within each graph, the inclusive first condition and its complement, and the two exact degree equalities. The first, second and fourth prompts on page eleven independently ask about the order partition, the strict outdegree implication and spanning-tree counts, respectively.",
+  "source_digest": "0fe986b704978cc0a2f4109ffe9a5166937374e3078b137fdf8050b276b2d378",
+  "target_id": "proposition"
+}
